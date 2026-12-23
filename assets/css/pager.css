@@ -1,0 +1,197 @@
+/* gaya (style) untuk list (pager) */
+
+body,td {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 8pt;
+}
+
+img {
+	vertical-align: top;
+}
+
+.AlternateBG {
+	background-color: #ECEFF5;
+}
+
+.AlternateBG2 {
+	background-color: #FCF4AA;
+}
+
+.ColorButton {
+	width:10px;
+	height:10px;
+	border:1px solid #555555;
+	cursor:pointer;
+}
+
+.ControlStyle {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 8pt;
+	border: 1px solid #999999;
+	z-index: -10;
+}
+
+.ControlStyleAC {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 8pt;
+	border: 1px solid #005B58;
+	z-index: -10;
+}
+
+.ControlDisabled {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 8pt;
+	border: 1px solid #999999;
+	color: #555555;
+	background-color: #DDDDDD;
+	z-index: -10;
+}
+
+.ControlErr {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 8pt;
+	border: 1px solid #999999;
+	background-color: yellow;
+	color: red;
+	z-index: -10;
+}
+
+.ControlRead {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 8pt;
+	border: 1px solid #999999;
+	background-color: #D2EDD0;
+	z-index: -10;
+}
+
+.ControlFile {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10pt;
+	border-collapse:collapse 1px solid #000000;
+	z-index: -10;
+}
+
+.FilterDialog {
+	color: #000000;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 8pt;
+	font-weight: bold;
+	display: none;
+	position: absolute;
+	background-color: #D2EDD0;
+	border: 1px outset buttonface;
+}
+
+.FilterInfo {
+	background-color: #D2EDD0;
+	border: 1px solid #999;
+}
+
+.GreyBG {
+	background-color: #EEEEEE;
+}
+
+.GridStyle {
+	border: 1px solid #999999;
+	border-collapse: collapse;
+}
+
+.GridStyle td {
+	border-right: 1px solid #999;
+	border-bottom: 1px solid #999;
+}
+
+.NoneGridStyle {
+	border: 1px solid #999999;
+	border-collapse: collapse;
+}
+
+.NoneGridStyle2 {
+	border: 1px solid #999999;
+	border-collapse: collapse;
+}
+
+.HeaderBG {
+	font-size: 11px;
+	font-weight: bold;
+	padding: 2px 2px 2px 2px;
+	height: 24px;
+	color: #FFFFFF;
+	border-right: 1px solid #999999;
+	background-color: #990000;
+}
+
+.HeaderSub {
+	font-size: 11px;
+	font-weight: bold;
+	padding: 2px 2px 2px 2px;
+	height: 24px;
+	color: #000000;
+	border-right: 1px solid #999999;
+	background-color: #CCCCCC;
+}
+
+.HeadColumnBG {
+	font-size: 11px;
+	font-weight: bold;
+	padding: 0px 4px;
+	background-color: #3B7CD0;
+	text-align: center;
+	height: 22px;
+}
+
+.LeftColumnBG {
+	font-size: 11px;
+	font-weight: bold;
+	padding: 0px 4px;
+	color: #333333;
+	height: 22px;
+}
+
+.LiteHeaderBG {
+	font-size: 11px;
+	font-weight: normal;
+	padding: 2px 2px 2px 2px;
+	height: 24px;
+	border: 1px solid #999999;
+	background-color: #D2EDD0;
+}
+
+.NormalBG {
+	background-color: #FFFFFF;
+}
+
+.PagerHead {
+	font-size: 18px;
+	font-weight: bold;
+	color: #005B58;
+}
+
+.PagerHeadBAN {
+	font-size: 14px;
+	font-weight: bold;
+	color: #005B58;
+}
+
+.RightColumnBG {
+}
+
+.SubHeaderBG {
+	font-size: 11px;
+	font-weight: normal;
+	padding: 2px 2px 2px 2px;
+	height: 24px;
+	color: #FFFFFF;
+	border-right: 1px solid #999999;
+	background-color: #990000;
+}
+
+.HeaderLock {
+	font-size: 14px;
+	font-weight: bold;
+	color: #FF0000;
+}
+
+.success {color: #4F8A10;background:#DFF2BF url(../images/notification/accept.png) 10px 5px no-repeat;display:none;position:fixed;bottom:10px;left:10px;z-index:1000;-moz-border-radius:4px;padding:5px 5px 5px 50px;size:18px;min-height:20px;width:180px;border:1pt solid #99c946;}
+
+.error {color: #D8000C;background: #FFBABA url(../images/notification/cancel.png) 10px 5px no-repeat;display:none;position:fixed;bottom:10px;left:10px;z-index:1000;-moz-border-radius:4px;padding:5px 5px 5px 50px;size:18px;min-height:20px;width:150px;border:1pt solid #ce4040;}

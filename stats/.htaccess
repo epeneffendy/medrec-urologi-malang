@@ -1,0 +1,7 @@
+AuthName "urologi-malang.demo.mss.co.id statistics"
+AuthType Basic
+AuthUserFile /home/urologi-malang/.stats-htpasswd
+require valid-user
+<Files .stats-htpasswd>
+deny from all
+</Files>

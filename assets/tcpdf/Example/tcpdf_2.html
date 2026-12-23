@@ -1,0 +1,912 @@
+<!doctype html>
+<!-- Server: sfs-consume-7 -->
+
+<!--[if lt IE 7 ]> <html lang="en" class="no-js ie6" xmlns:fb="https://www.facebook.com/2008/fbml"> <![endif]-->
+<!--[if IE 7 ]>    <html lang="en" class="no-js ie7" xmlns:fb="https://www.facebook.com/2008/fbml"> <![endif]-->
+<!--[if IE 8 ]>    <html lang="en" class="no-js ie8" xmlns:fb="https://www.facebook.com/2008/fbml"> <![endif]-->
+<!--[if IE 9 ]>    <html lang="en" class="no-js ie9" xmlns:fb="https://www.facebook.com/2008/fbml"> <![endif]-->
+<!--[if (gt IE 9)|!(IE)]>--> <html lang="en" class="no-js"> <!--<![endif]-->
+    <head>
+        <meta charset="utf-8">
+        
+        <meta id="webtracker" name="webtracker" content='{"event_id": "52b3f55c-8d28-11e1-98e1-0019b9f0e8fc", "project": "tcpdf"}'>
+
+        <meta name="description" content="PHP class for PDF">
+        <meta name="keywords" content="Dynamic Content, Printing,  Open Source, Open Source Software, Development, Community, Source Code, Secure,  Downloads, Free Software">
+
+
+<meta property="og:title" content="TCPDF - PHP class for PDF"/>
+<meta property="og:type" content="product"/>
+<meta property="og:image" content="http://a.fsdn.com/con/icons/tc/tcpdf@sf.net/tcpdf_logo_48x48.png"/>
+<meta property="og:url" content="http://sourceforge.net/projects/tcpdf/"/>
+<meta property="og:site_name" content="SourceForge"/>
+<meta property="og:description" content="PHP class for PDF"/>
+<meta property="fb:admins" content="654031678"/>
+
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TCPDF - PHP class for PDF | Free  software downloads at SourceForge.net</title>
+        <link rel="shortcut icon" href="http://a.fsdn.com/con/img/sftheme/favicon.ico">
+        <script type="text/javascript">
+            /*global unescape, window, console, jQuery, $, net, SF, COMSCORE, DD_belatedPNG */
+            // Setup our namespace
+            if (!window.SF) { window.SF = {}; }
+            if (!window.net) { window.net = {}; }
+            if (!window.net.sf) { window.net.sf = {}; }
+            SF.cdn = 'http://a.fsdn.com/con';
+            SF.deploy_time = '1334945801';
+        </script>
+
+<script src="http://a.fsdn.com/con/js/sftheme/modernizr.custom.90514.js"></script>
+
+<script src="http://a.fsdn.com/con/js/sftheme/jquery-1.5.1.js"></script>
+<!--[if lt IE 7 ]>
+  <script src="http://a.fsdn.com/con/js/sftheme/dd_belatedpng.js"></script>
+  <script> DD_belatedPNG.fix('img, .png_bg'); //fix any <img> or .png_bg background-images </script>
+<![endif]-->
+
+<link href='//fonts.googleapis.com/css?family=Ubuntu:regular' rel='stylesheet' type='text/css'>
+<style type="text/css">
+    @font-face {
+        font-family: "Pictos";
+        src: url('http://a.fsdn.com/con/css/fonts/sftheme/pictos-web.eot');
+        src: local("☺"), url('http://a.fsdn.com/con/css/fonts/sftheme/pictos-web.woff') format('woff'), url('http://a.fsdn.com/con/css/fonts/sftheme/pictos-web.ttf') format('truetype'), url('http://a.fsdn.com/con/css/fonts/sftheme/pictos-web.svg') format('svg');
+    }
+</style>
+ <link rel="stylesheet" href="http://a.fsdn.com/con/css/sf.css?1334945801" type="text/css">
+
+    <style type="text/css" >.sfdl { width:250px;height:48px;padding:0;position:relative;font:bold 12px/1.17 sans-serif !important; border:1px solid #aaa;display:inline;float:left;text-decoration:none;-moz-box-shadow:rgba(255, 255, 255, 0.6) 0 1px 0 0;-webkit-box-shadow:rgba(255, 255, 255, 0.6) 0 1px 0 0;-o-box-shadow:rgba(255, 255, 255, 0.6) 0 1px 0 0;box-shadow:rgba(255, 255, 255, 0.6) 0 1px 0 0;-moz-border-radius:4px;-webkit-border-radius:4px;-o-border-radius:4px;-ms-border-radius:4px;-khtml-border-radius:4px;border-radius:4px;background:no-repeat #e5e5e5 8px center url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAANCAYAAABPeYUaAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAANFJREFUeNqcUosNgjAUbE0HcARGwAnqZxBxBCbQDXQE2UOkTIAj4AZsgPfMa1JeGqhecimU63HvvepxHFUq6mebY2nAdbi/Ur/hKg0IRv2H3WFvnX/Rj9qRcxH7A+BIjDK2eCYewQy8g2/WDJSk4w8xWDICz2ziUchyvMGLXIVJK9acE0+0VM53PIitE6bTcKJJT0wg6ESSHiwhHpbMDYszjhrDKcVkE5mO5dhZyrwNx72J2i9iGvMmODB372U/aCpV2NSlG0sGVbiBw2VM+BFgALYfPdL6UCEWAAAAAElFTkSuQmCC);background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAANCAYAAABPeYUaAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAANFJREFUeNqcUosNgjAUbE0HcARGwAnqZxBxBCbQDXQE2UOkTIAj4AZsgPfMa1JeGqhecimU63HvvepxHFUq6mebY2nAdbi/Ur/hKg0IRv2H3WFvnX/Rj9qRcxH7A+BIjDK2eCYewQy8g2/WDJSk4w8xWDICz2ziUchyvMGLXIVJK9acE0+0VM53PIitE6bTcKJJT0wg6ESSHiwhHpbMDYszjhrDKcVkE5mO5dhZyrwNx72J2i9iGvMmODB372U/aCpV2NSlG0sGVbiBw2VM+BFgALYfPdL6UCEWAAAAAElFTkSuQmCC), -webkit-gradient(linear, 0% 0%, 0% 100%, color-stop(0%, #fff), color-stop(100%, #ccc));background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAANCAYAAABPeYUaAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAANFJREFUeNqcUosNgjAUbE0HcARGwAnqZxBxBCbQDXQE2UOkTIAj4AZsgPfMa1JeGqhecimU63HvvepxHFUq6mebY2nAdbi/Ur/hKg0IRv2H3WFvnX/Rj9qRcxH7A+BIjDK2eCYewQy8g2/WDJSk4w8xWDICz2ziUchyvMGLXIVJK9acE0+0VM53PIitE6bTcKJJT0wg6ESSHiwhHpbMDYszjhrDKcVkE5mO5dhZyrwNx72J2i9iGvMmODB372U/aCpV2NSlG0sGVbiBw2VM+BFgALYfPdL6UCEWAAAAAElFTkSuQmCC), -moz-linear-gradient(top, #fff 0%, #ccc 100%);background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAANCAYAAABPeYUaAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAANFJREFUeNqcUosNgjAUbE0HcARGwAnqZxBxBCbQDXQE2UOkTIAj4AZsgPfMa1JeGqhecimU63HvvepxHFUq6mebY2nAdbi/Ur/hKg0IRv2H3WFvnX/Rj9qRcxH7A+BIjDK2eCYewQy8g2/WDJSk4w8xWDICz2ziUchyvMGLXIVJK9acE0+0VM53PIitE6bTcKJJT0wg6ESSHiwhHpbMDYszjhrDKcVkE5mO5dhZyrwNx72J2i9iGvMmODB372U/aCpV2NSlG0sGVbiBw2VM+BFgALYfPdL6UCEWAAAAAElFTkSuQmCC), linear-gradient(top, #fff 0%, #ccc 100%);background-position:8px center, 0 0;margin:0 10px 7px 0;overflow:hidden;color:#555 !important;}.sfdl:hover { cursor:pointer;text-decoration:none;background:8px center no-repeat #eee url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAANCAYAAABPeYUaAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAANFJREFUeNqcUosNgjAUbE0HcARGwAnqZxBxBCbQDXQE2UOkTIAj4AZsgPfMa1JeGqhecimU63HvvepxHFUq6mebY2nAdbi/Ur/hKg0IRv2H3WFvnX/Rj9qRcxH7A+BIjDK2eCYewQy8g2/WDJSk4w8xWDICz2ziUchyvMGLXIVJK9acE0+0VM53PIitE6bTcKJJT0wg6ESSHiwhHpbMDYszjhrDKcVkE5mO5dhZyrwNx72J2i9iGvMmODB372U/aCpV2NSlG0sGVbiBw2VM+BFgALYfPdL6UCEWAAAAAElFTkSuQmCC);}.sfdl-lite { background:0 center no-repeat #337733 none;color:white !important;height:auto;padding:0.5em 1em;text-align:center;-moz-border-radius:4px;-webkit-border-radius:4px;-o-border-radius:4px;-ms-border-radius:4px;-khtml-border-radius:4px;border-radius:4px;background-image:-webkit-gradient(linear, 0% 0%, 0% 100%, color-stop(0%, #339933), color-stop(100%, #337733));background-image:-moz-linear-gradient(top, #339933 0%, #337733 100%);background-image:linear-gradient(top, #339933 0%, #337733 100%);}.sfdl-lite:hover { background:0 center no-repeat #339933;}.sfdl span { border-radius:3px;-moz-border-radius:3px;-webkit-border-radius:3px;display:block;margin:3px;margin-left:35px;padding:4px;text-align:left;color:#FFF;background:#363;background-image:-moz-linear-gradient(center top, #393 0%, #373 100%);background-image:-webkit-gradient(linear, left top, left bottom, color-stop(0, #393),color-stop(1, #373));background-image:linear-gradient(top, #393 0%, #373 100%);overflow:hidden;height:34px;}.sfdl b { display:block;line-height:17.0px;}.sfdl small { display:block;line-height:17.0px;color:#ADC2AD; font-weight:normal;white-space:nowrap;overflow:hidden;font-size:77%;}</style>
+
+    <link rel="alternate" type="application/rss+xml" title="TCPDF - PHP class for PDF&#8230;Recent Activity" href="/export/rss2_keepsake.php?group_id=128076" />
+    <link rel="alternate" type="application/rss+xml" title="TCPDF - PHP class for PDF&#8230;News" href="/export/rss2_projnews.php?group_id=128076" />
+    <link rel="alternate" type="application/rss+xml" title="TCPDF - PHP class for PDF&#8230;File Releases" href="/api/file/index/project-id/128076/mtime/desc/limit/20/rss" />
+    <link rel="alternate" type="application/rss+xml" title="TCPDF - PHP class for PDF&#8230;Reviews" href="/projects/tcpdf/reviews_feed.rss" />
+    <link rel="canonical" href="/projects/tcpdf/">
+        
+<script type="text/javascript">
+    SF.adblock = true;
+    var immersion_adcode = "";
+</script>
+        <script type="text/javascript" src="http://a.fsdn.com/con/js/bootstrap.js?1334945801"></script>
+        <script type="text/javascript" src="http://a.fsdn.com/con/js/adframe.js?1334945801"></script>
+        <script type="text/javascript">
+            var _gaq = _gaq || [];
+            _gaq.push(['_setAccount', 'UA-32013-6']);
+            _gaq.push(['_setCustomVar', 1, 'Page Type', 'pg_project', 3]);
+            _gaq.push(['_setCustomVar', 3, 'Project', 'tcpdf', 3]);
+            _gaq.push(['_setCustomVar', 4, 'Topic', 'Dynamic Content, Printing', 3]);
+            
+            _gaq.push(['_trackPageview']);
+            _gaq.push(['_trackPageLoadTime']);
+            (function() {
+                var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+                ga.src = ('https:' === document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+                var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+            })();
+        </script>
+    </head>
+    <body id="pg_project" class="bluesteel user">
+        
+        <div id="busy-spinner"></div>
+        
+<header id="site-header">
+    <div class="wrapper">
+        <a href="/" class="logo">
+            <span>SourceForge</span>
+        </a>
+        
+        <form method="get" action="/directory/">
+            <input type="text" id="words" name="q" placeholder="Find Open Source Software">
+        </form>
+        
+        <!--Switch to {language}-->
+        <nav id="nav-site">
+            <a href="/directory/" title="Browse our software.">Browse</a>
+            <a href="/blog/" title="Read the latest news from the SF HQ.">Blog</a>
+            <a href="/support" title="Contact us for help and feedback.">Support</a>
+            <a href="http://jobs.sourceforge.net/">Jobs</a>
+            
+            <a href="https://sourceforge.net/user/registration">Newsletters</a>
+            
+            <a href="http://geek.net/events/">Resources</a>
+        </nav>
+        <nav id="nav-account">
+            
+            <a href="https://sourceforge.net/user/registration">Register</a>
+            <a href="https://sourceforge.net/account/login.php">Log In</a>
+            
+        </nav>
+        
+    </div>
+</header>
+        
+        <div id="messages">
+        </div>
+        <div id="page-body">
+<div id="banner-ads" class="ads">
+    <div id="p1_leader" class="ad leaderboard">
+        
+<script type="text/javascript">
+    SF.loadAd('p1_leader', 'http://ad.doubleclick.net/adj/ostg.sourceforge/cons_servers_p1_leader;pg=/projects;psrch=0;logged_in=0;tpc=tcpdf;tpc=www;tpc=printing;tpc=dynamic;tpc=php;tpc=internet;aud=developers;dcopt=ist;tile=1;sz=728x90;u=e%3A52b3f55c-8d28-11e1-98e1-0019b9f0e8fc;ord=7253389321787778?', 'cons_servers_p1_leader');
+</script>
+    </div>
+    <div id="logo_sponsorship" class="ad hub">
+        
+<script type="text/javascript">
+    SF.loadAd('logo_sponsorship', 'http://ad.doubleclick.net/adj/ostg.sourceforge/cons_pg_project_logo_sponsorship;pg=/projects;psrch=0;logged_in=0;tpc=tcpdf;tpc=www;tpc=printing;tpc=dynamic;tpc=php;tpc=internet;aud=developers;tile=2;sz=200x90;u=e%3A52b3f55c-8d28-11e1-98e1-0019b9f0e8fc;ord=7253389321787778?', 'cons_pg_project_logo_sponsorship');
+</script>
+    </div>
+</div>
+<nav id="breadcrumbs">
+    <ul>
+        <li itemscope itemtype="http://data-vocabulary.org/Breadcrumb"><a itemprop="url" href="/">Home</a></li>
+        <li itemscope itemtype="http://data-vocabulary.org/Breadcrumb"><a itemprop="url" href="/directory">Browse</a></li><li itemscope itemtype="http://data-vocabulary.org/Breadcrumb"><a itemprop="url" href="/directory/internet/www/">WWW/HTTP</a></li><li itemscope itemtype="http://data-vocabulary.org/Breadcrumb"><a itemprop="url" href="/directory/internet/www/dynamic/">Dynamic Content</a></li><li class="project">TCPDF - PHP class for PDF</li>
+    </ul>
+</nav>
+<article id="project" class="content-wrapper" itemscope itemtype="http://schema.org/MobileSoftwareApplication">
+    <meta itemprop="image" content="http://a.fsdn.com/con/icons/tc/tcpdf@sf.net/tcpdf_logo_48x48.png"/>
+    <nav>
+        <div class="firstwave">
+ <ul class="b-hornav">
+  <li id="menu_consume_summary" class="selected">
+   <a href="/projects/tcpdf/">
+    <span>
+     <span>
+      Summary
+     </span>
+    </span>
+   </a>
+   <div class="diamond">
+   </div>
+  </li>
+  <li id="menu_consume_files">
+   <a href="/projects/tcpdf/files/">
+    <span>
+     <span>
+      Files
+     </span>
+    </span>
+   </a>
+  </li>
+  <li id="menu_consume_reviews">
+   <a href="/projects/tcpdf/reviews/">
+    <span>
+     <span>
+      Reviews
+     </span>
+    </span>
+   </a>
+  </li>
+  <li id="menu_project_support">
+   <a href="/projects/tcpdf/support">
+    <span>
+     <span>
+      Support
+     </span>
+    </span>
+   </a>
+  </li>
+  <li id="menu_project_develop">
+   <a href="/projects/tcpdf/develop">
+    <span>
+     <span>
+      Develop
+     </span>
+    </span>
+   </a>
+   <ul>
+    <li id="menu_project_website">
+     <a href="http://www.tcpdf.org">
+      Web Site
+     </a>
+    </li>
+    <li id="menu_project_screenshots">
+     <a href="/project/screenshots.php?group_id=128076">
+      Screenshots
+     </a>
+    </li>
+    <li id="menu_project_news">
+     <a href="/news/?group_id=128076">
+      News
+     </a>
+    </li>
+    <li id="menu_stats">
+     <a href="/projects/tcpdf/stats/traffic">
+      Project Statistics
+     </a>
+    </li>
+    <li id="menu_download_stats_dist">
+     <a href="/downloads/tcpdf/stats_timeline">
+      Download Stats
+     </a>
+    </li>
+   </ul>
+  </li>
+  <li id="menu_tracker">
+   <a href="/tracker/?group_id=128076">
+    <span>
+     <span>
+      Tracker
+     </span>
+    </span>
+   </a>
+   <ul>
+    <li id="menu_tracker_710532">
+     <a href="/tracker/?group_id=128076&amp;atid=710532">
+      Bugs
+     </a>
+    </li>
+    <li id="menu_tracker_710535">
+     <a href="/tracker/?group_id=128076&amp;atid=710535">
+      Feature Requests
+     </a>
+    </li>
+    <li id="menu_tracker_710534">
+     <a href="/tracker/?group_id=128076&amp;atid=710534">
+      Patches
+     </a>
+    </li>
+    <li id="menu_tracker_stats" class="tools">
+     <a href="/projects/tcpdf/stats/tracker">
+      Statistics for Trackers
+     </a>
+    </li>
+    <li id="menu_tracker_search">
+     <a href="/search/?group_id=128076&amp;type_of_search=artifact">
+      Search Trackers
+     </a>
+    </li>
+   </ul>
+  </li>
+  <li id="menu_mail">
+   <a href="/mail/?group_id=128076">
+    <span>
+     <span>
+      Mailing&nbsp;Lists
+     </span>
+    </span>
+   </a>
+   <ul>
+    <li id="menu_mail_search" class="tools">
+     <a href="/search/?group_id=128076&amp;type_of_search=mlists">
+      Search Mail Lists
+     </a>
+    </li>
+   </ul>
+  </li>
+  <li id="menu_forums">
+   <a href="/projects/tcpdf/forums">
+    <span>
+     <span>
+      Forums
+     </span>
+    </span>
+   </a>
+   <ul>
+    <li id="menu_forum_435311">
+     <a href="/projects/tcpdf/forums/forum/435311">
+      Help
+     </a>
+    </li>
+    <li id="menu_forums_stats" class="tools">
+     <a href="/projects/tcpdf/stats/forums">
+      Statistics for Forums
+     </a>
+    </li>
+    <li id="menu_forums_search">
+     <a href="/search/?group_id=128076&amp;type_of_search=forums">
+      Search Forums
+     </a>
+    </li>
+   </ul>
+  </li>
+  <li id="menu_code">
+   <a href="/scm/?type=git&amp;group_id=128076">
+    <span>
+     <span>
+      Code
+     </span>
+    </span>
+   </a>
+   <ul>
+    <li id="menu_git_about">
+     <a href="/scm/?type=git&amp;group_id=128076">
+      Git
+     </a>
+    </li>
+    <li id="menu_git_browse">
+     <a href="http://tcpdf.git.sourceforge.net/">
+      Git Browse
+     </a>
+    </li>
+    <li id="menu_git_stats">
+     <a href="/projects/tcpdf/stats/scm?repo=GitRepository">
+      Git Statistics
+     </a>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+    </nav>
+    
+    <section id="main-content">
+        <header id="project-header">
+            
+<section id="project-icon" class="noneditable">
+    <img itemscope itemtype="http://schema.org/ImageObject" itemprop="image" alt="TCPDF - PHP class for PDF Icon" src="//a.fsdn.com/con/icons/tc/tcpdf@sf.net/tcpdf_logo_48x48.png" height="48" width="48"/>
+</section>
+<section id="project-title">
+    <div id="project-donate">
+        <span class="donate ico-donate">$</span><a href="/project/project_donations.php?group_id=128076">Donate</a>
+    </div>
+    <h1 itemprop="name">
+            TCPDF - PHP class for PDF</h1>
+    <p id="maintainers" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <b title="Group" class="ico ico-group" data-icon="g"></b>
+    <a href="/users/nicolaasuni" itemprop="url"><span itemprop="name">nicolaasuni</span></a>
+    </p>
+    
+</section>
+        </header>
+        <section id="project-info">
+            <p id="summary">
+                PHP class for PDF
+            </p>
+            
+        </section>
+        <section id="call-to-action">
+            <section id="counts-sharing">
+                <section class="project-info">
+                    <section class="content">
+                        <a href="/projects/tcpdf/reviews/" title="Browse reviews" id="call-to-action-reviews">408 Recommendations</a>
+                    </section>
+                </section>
+                <section id="download-stats" class="project-info">
+                    <section class="content">
+                        <a href="/projects/tcpdf/files/stats/timeline" title="Downloads This Week" id="call-to-action-stats">3,519 Downloads</a>
+                        <span>(This Week)</span>
+                    </section>
+                </section>
+
+                
+<section class="social-sharing">
+    <!-- Twitter -->
+    <script src="//platform.twitter.com/widgets.js" type="text/javascript"></script>
+    <a href="https://twitter.com/share"
+       class="twitter-share-button"
+       data-count="horizontal"
+       data-url="http://sf.net/projects/tcpdf/"
+       data-counturl="http://sf.net/projects/tcpdf/"
+       data-via="sourceforge"
+       data-text="Download TCPDF - PHP class for PDF for free! PHP class for PDF"></a>
+    <!-- Google +1 -->
+    <script type="text/javascript">
+        (function() {
+         var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+         po.src = '//apis.google.com/js/plusone.js';
+         var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+         })();
+    </script>
+    <div class="g-plusone"
+         data-size="medium"
+         data-annotation="bubble"
+         data-href="http://sourceforge.net/projects/tcpdf/"></div>
+    <!-- Facebook -->
+    <script>
+        (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) {return;}
+        js = d.createElement(s); js.id = id;
+        js.src = "//connect.facebook.net/en_US/all.js#xfbml=1";
+        fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+    </script>
+    <fb:like send="false"
+        layout="button_count"
+        width="55"
+        show_faces="false"
+        href="http://sourceforge.net/projects/tcpdf/"></fb:like>
+</section>
+
+            </section>
+            <section id="download_button">
+                    
+                        
+                        
+<a href="/projects/tcpdf/files/latest/download" title="Download /tcpdf_5_9_158.zip from SourceForge  - 11.6 MB" class="sfdl">
+    <span>
+        <b>Download</b>
+        <small title="/tcpdf_5_9_158.zip">tcpdf_5_9_158.zip</small>
+    </span>
+</a>
+                    <meta itemprop="fileSize" content="11632762.0"/><div itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+                        <meta itemprop="price" content="Free"/>
+                        <link itemprop="availability" href="http://schema.org/InStock" />
+                    </div>
+                    <a href="files/" id="files-link" title="Browse All Files">Browse All Files</a>
+            </section>
+        </section>
+        <section id="project-screenshots">
+            <header>
+                <h2>Screenshots</h2>
+            </header>
+            <div class="slider">
+                <div class="strip">
+                    <a rel="section" class="thumbnail" href="/projects/tcpdf/screenshots/163179" title="Generic TCPDF screenshot">
+                        <img itemprop="screenshots" src="/projects/tcpdf/screenshots/163179/182/137" width="182" height="137"  alt="Generic TCPDF screenshot"/>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="project-description">
+            <header>
+                <h2>Description</h2>
+            </header>
+            <p id="description" itemprop="description">TCPDF is a PHP class for generating PDF documents without requiring external extensions. TCPDF Supports UTF-8, Unicode, RTL languages, XHTML, Javascript, digital signatures, barcodes and much more.</p>
+            <a id="homepage" class="pspbtn" href="http://www.tcpdf.org" title="TCPDF - PHP class for PDF Web Site">TCPDF - PHP class for PDF Web Site</a>
+        </section>
+        <section id="project-features">
+            <header>
+                <h2>Features</h2>
+            </header>
+            <div class="content editable">
+                <ul class="features"><li class="feature">no external libraries are required for the basic functions</li><li class="feature">all standard page formats, custom page formats, custom margins and units of measure</li><li class="feature">UTF-8 Unicode and Right-To-Left languages</li><li class="feature">TrueTypeUnicode, OpenTypeUnicode, TrueType, OpenType, Type1 and CID-0 fonts</li><li class="feature">font subsetting</li><li class="feature">methods to publish some XHTML code, Javascript and Forms</li><li class="feature">images, graphic (geometric figures) and transformation methods</li><li class="feature">1D and 2D barcodes including QR-Code, Datamatrix and PDF417</li><li class="feature">Grayscale, RGB, CMYK, Spot Colors and Transparencies</li><li class="feature">automatic page header and footer management</li><li class="feature">document encryption up to 256 bit and digital signature certifications</li><li class="feature">transactions to UNDO commands</li><li class="feature">PDF annotations, including links, text and file attachments</li><li class="feature">text rendering modes (fill, stroke and clipping)</li><li class="feature">multiple columns mode</li><li class="feature">no-write page regions</li><li class="feature">bookmarks and table of content</li><li class="feature">text hyphenation</li><li class="feature">text stretching and spacing (kerning)</li><li class="feature">automatic page break, line break and text alignments including justification</li><li class="feature">automatic page numbering and page groups</li><li class="feature">move and delete pages</li><li class="feature">page compression</li><li class="feature">XObject Templates</li><li class="feature">PDF/A-1b (ISO 19005-1:2005) support</li>
+                </ul>
+                <div id="antixsrf">
+                <input type="hidden" name="_visit_cookie" value="4ee74b222d82e33a190000f8"/>
+                </div>
+            </div>
+        </section>
+
+        
+<section id="ratings">
+    <header>
+        
+
+        <h2>User Ratings</h2>
+    </header>
+    <section class="recommended-percentage item" itemscope itemtype="http://schema.org/AggregateRating" itemprop="aggregateRating">
+        <span class="rating">
+            <span class="average" itemprop="ratingValue">95</span>%
+            <meta itemprop="bestRating" content="100"/>
+            <meta itemprop="worstRating" content="0"/>
+            <meta itemprop="ratingCount" content="430"/>
+            <span class="recommended">recommended</span>
+        </span>
+    </section>
+    <section class="thumbs">
+        <div class="up">&nbsp;</div>
+        <div class="down">&nbsp;</div>
+    </section>
+    <section class="bargraph">
+        <div class="thumbs-up" style="border-left-width: 190px">
+            408
+        </div>
+        <div class="thumbs-down" style="border-left-width: 10px">
+            22
+        </div>
+    </section>
+</section>
+
+        <section id="reviews-n-ratings">
+            <header>
+                <a class="pspbtn" href="/projects/tcpdf/reviews/">Write a Review</a>
+                <h2>User Reviews</h2>
+            </header>
+            <div class="sorts-n-filters">
+                <div class="drop-down-menu">
+                    <div class="sort-options">
+                        <span>Sort By</span>
+                        <div class="sort-drop-down">
+                            <a href="#">Most Helpful</a>
+                        </div>
+                        <ul>
+                            <li><a href="/projects/tcpdf/?sort=date#reviews-n-ratings" title="Newest" class="">Newest</a></li>
+                            <li><a href="/projects/tcpdf/?sort=usefulness#reviews-n-ratings" title="Most Helpful" class=" active">Most Helpful</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="drop-down-menu">
+                    <div class="sort-options">
+                        <span>Filter</span>
+                        <div class="sort-drop-down">
+                            <a href="#">All</a>
+                        </div>
+                        <ul>
+                            <li><a href="/projects/tcpdf/?filter=all#reviews-n-ratings" title="Show All" class=" active">All</a></li>
+                            <li><a href="/projects/tcpdf/?filter=thumbs_up#reviews-n-ratings" title="Show Thumbs Up Only" class="">Thumbs Up</a></li>
+                            <li><a href="/projects/tcpdf/?filter=thumbs_down#reviews-n-ratings" title="Show Thumbs Down Only" class="">Thumbs Down</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <section class="content">
+                    <ul id="project-reviews" class="reviews" itemprop="reviews">
+                        
+
+
+
+
+<li class="odd">
+    <article class="reviewed" itemscope itemtype="http://schema.org/Review">
+        <meta itemprop="datePublished" content="2012-02-29 12:57:10">
+        <div class="rate-container">
+            <strong class="rate up"><img src="http://a.fsdn.com/con/img/thumbs_up_large.png"></strong>
+        </div>
+        <section class="meta">
+            <section class="review-authorship up" itemprop="reviewRating" itemscope itemtype="http://schema.org/Rating">
+                Posted by 
+
+
+<a href="/users/forcefac" itemscope itemtype="http://schema.org/Person">
+    <span itemprop="name">Viktor Donovan</span>
+</a>
+
+  &mdash; <span datetime="2012-02-29">2012-02-29</span>
+                <meta itemprop="ratingValue" content="1">
+                <meta itemprop="worstRating" content="-1">
+                <meta itemprop="bestRating" content="1">
+            </section>
+            <section class="review-helpfulness">
+            </section><!-- .review-helpfulness -->
+        </section><!-- .meta -->
+        <p class="review-txt " itemprop="reviewBody">Excellent  project for pdf creation.</p>
+    </article><!-- .reviewed -->
+</li>
+
+<li class="even">
+    <article class="reviewed" itemscope itemtype="http://schema.org/Review">
+        <meta itemprop="datePublished" content="2012-01-02 18:48:19">
+        <div class="rate-container">
+            <strong class="rate up"><img src="http://a.fsdn.com/con/img/thumbs_up_large.png"></strong>
+        </div>
+        <section class="meta">
+            <section class="review-authorship up" itemprop="reviewRating" itemscope itemtype="http://schema.org/Rating">
+                Posted by 
+
+
+<a href="/users/lopezok" itemscope itemtype="http://schema.org/Person">
+    <span itemprop="name">lopezok</span>
+</a>
+
+  &mdash; <span datetime="2012-01-02">2012-01-02</span>
+                <meta itemprop="ratingValue" content="1">
+                <meta itemprop="worstRating" content="-1">
+                <meta itemprop="bestRating" content="1">
+            </section>
+            <section class="review-helpfulness">
+            </section><!-- .review-helpfulness -->
+        </section><!-- .meta -->
+        <p class="review-txt " itemprop="reviewBody">Quite useful, and generic enough to get customised for most (or all) apps.</p>
+    </article><!-- .reviewed -->
+</li>
+
+<li class="odd">
+    <article class="reviewed" itemscope itemtype="http://schema.org/Review">
+        <meta itemprop="datePublished" content="2010-05-13 15:03:05">
+        <div class="rate-container">
+            <strong class="rate up"><img src="http://a.fsdn.com/con/img/thumbs_up_large.png"></strong>
+        </div>
+        <section class="meta">
+            <section class="review-authorship up" itemprop="reviewRating" itemscope itemtype="http://schema.org/Rating">
+                Posted by 
+
+
+<a href="/users/riiico" itemscope itemtype="http://schema.org/Person">
+    <span itemprop="name">Éric Rogé</span>
+</a>
+
+  &mdash; <span datetime="2010-05-13">2010-05-13</span>
+                <meta itemprop="ratingValue" content="1">
+                <meta itemprop="worstRating" content="-1">
+                <meta itemprop="bestRating" content="1">
+            </section>
+            <section class="review-helpfulness">
+            </section><!-- .review-helpfulness -->
+        </section><!-- .meta -->
+        <p class="review-txt " itemprop="reviewBody">A great pdf tool you can rely on, Nicola Asuni has done an amazing job.
+
+The features are great, it&#39;s free and patches have been commited each week for several years !
+
+The drawback : method signatures are really ugly because of the age of the project : initially, it was a fpdf fork.
+
+My advice : extend the TCPDF class an add your methods that accept associative arrays for current stuffs like MultiCell.</p>
+    </article><!-- .reviewed -->
+</li>
+
+<li class="even">
+    <article class="reviewed" itemscope itemtype="http://schema.org/Review">
+        <meta itemprop="datePublished" content="2010-10-09 10:05:31">
+        <div class="rate-container">
+            <strong class="rate up"><img src="http://a.fsdn.com/con/img/thumbs_up_large.png"></strong>
+        </div>
+        <section class="meta">
+            <section class="review-authorship up" itemprop="reviewRating" itemscope itemtype="http://schema.org/Rating">
+                Posted by 
+
+
+<a href="/users/johantoll" itemscope itemtype="http://schema.org/Person">
+    <span itemprop="name">Johan Toll</span>
+</a>
+
+  &mdash; <span datetime="2010-10-09">2010-10-09</span>
+                <meta itemprop="ratingValue" content="1">
+                <meta itemprop="worstRating" content="-1">
+                <meta itemprop="bestRating" content="1">
+            </section>
+            <section class="review-helpfulness">
+            </section><!-- .review-helpfulness -->
+        </section><!-- .meta -->
+        <p class="review-txt " itemprop="reviewBody">Tried a couple of different classes, the other didn´t work as well as this one. This one did what I wanted to do out of the box. Recommended!</p>
+    </article><!-- .reviewed -->
+</li>
+
+<li class="odd">
+    <article class="reviewed" itemscope itemtype="http://schema.org/Review">
+        <meta itemprop="datePublished" content="2012-04-10 10:34:35">
+        <div class="rate-container">
+            <strong class="rate up"><img src="http://a.fsdn.com/con/img/thumbs_up_large.png"></strong>
+        </div>
+        <section class="meta">
+            <section class="review-authorship up" itemprop="reviewRating" itemscope itemtype="http://schema.org/Rating">
+                Posted by 
+
+
+<a href="/users/cocount" itemscope itemtype="http://schema.org/Person">
+    <span itemprop="name">Cocount</span>
+</a>
+
+  &mdash; <span datetime="2012-04-10">2012-04-10</span>
+                <meta itemprop="ratingValue" content="1">
+                <meta itemprop="worstRating" content="-1">
+                <meta itemprop="bestRating" content="1">
+            </section>
+            <section class="review-helpfulness">
+            </section><!-- .review-helpfulness -->
+        </section><!-- .meta -->
+        <p class="review-txt " itemprop="reviewBody">Nice program, easy and useful.</p>
+    </article><!-- .reviewed -->
+</li>
+
+<li class="even">
+    <article class="reviewed" itemscope itemtype="http://schema.org/Review">
+        <meta itemprop="datePublished" content="2012-04-02 13:49:58">
+        <div class="rate-container">
+            <strong class="rate up"><img src="http://a.fsdn.com/con/img/thumbs_up_large.png"></strong>
+        </div>
+        <section class="meta">
+            <section class="review-authorship up" itemprop="reviewRating" itemscope itemtype="http://schema.org/Rating">
+                Posted by 
+
+
+<a href="/users/shri56306" itemscope itemtype="http://schema.org/Person">
+    <span itemprop="name">shrikant</span>
+</a>
+
+  &mdash; <span datetime="2012-04-02">2012-04-02</span>
+                <meta itemprop="ratingValue" content="1">
+                <meta itemprop="worstRating" content="-1">
+                <meta itemprop="bestRating" content="1">
+            </section>
+            <section class="review-helpfulness">
+            </section><!-- .review-helpfulness -->
+        </section><!-- .meta -->
+        <p class="review-txt " itemprop="reviewBody">How can I found the Num of Pages from html content?</p>
+    </article><!-- .reviewed -->
+</li>
+
+
+                    </ul>
+                    <a class="pspbtn" href="/projects/tcpdf/reviews/?sort=usefulness&amp;filter=all#reviews-n-ratings">Read more reviews</a>
+            </section>
+        </section>
+        <section class="ads text">
+            <div id="p71_text" class="ad text">
+                
+<script type="text/javascript">
+    SF.loadAd('p71_text', 'http://ad.doubleclick.net/adj/ostg.sourceforge/cons_servers_p71_text;pg=/projects;psrch=0;logged_in=0;tpc=tcpdf;tpc=www;tpc=printing;tpc=dynamic;tpc=php;tpc=internet;aud=developers;tile=3;sz=1x1;u=e%3A52b3f55c-8d28-11e1-98e1-0019b9f0e8fc;ord=7253389321787778?', 'cons_servers_p71_text');
+</script>
+            </div>
+            <div id="p72_text" class="ad text">
+                
+<script type="text/javascript">
+    SF.loadAd('p72_text', 'http://ad.doubleclick.net/adj/ostg.sourceforge/cons_servers_p72_text;pg=/projects;psrch=0;logged_in=0;tpc=tcpdf;tpc=www;tpc=printing;tpc=dynamic;tpc=php;tpc=internet;aud=developers;tile=4;sz=1x1;u=e%3A52b3f55c-8d28-11e1-98e1-0019b9f0e8fc;ord=7253389321787778?', 'cons_servers_p72_text');
+</script>
+            </div>
+        </section>
+    </section>
+
+    <section id="sidebar">
+        <section class="ads">
+            <div id="p83_medrec" class="ad medrec">
+                
+<script type="text/javascript">
+    SF.loadAd('p83_medrec', 'http://ad.doubleclick.net/adj/ostg.sourceforge/cons_servers_p83_medrec;pg=/projects;psrch=0;logged_in=0;tpc=tcpdf;tpc=www;tpc=printing;tpc=dynamic;tpc=php;tpc=internet;aud=developers;tile=5;sz=300x250,300x600;u=e%3A52b3f55c-8d28-11e1-98e1-0019b9f0e8fc;ord=7253389321787778?', 'cons_servers_p83_medrec');
+</script>
+            </div>
+            <div id="p84_medrec" class="ad medrec">
+                
+<script type="text/javascript">
+    SF.loadAd('p84_medrec', 'http://ad.doubleclick.net/adj/ostg.sourceforge/cons_servers_p84_medrec;pg=/projects;psrch=0;logged_in=0;tpc=tcpdf;tpc=www;tpc=printing;tpc=dynamic;tpc=php;tpc=internet;aud=developers;tile=6;sz=300x250;u=e%3A52b3f55c-8d28-11e1-98e1-0019b9f0e8fc;ord=7253389321787778?', 'cons_servers_p84_medrec');
+</script>
+            </div>
+        </section>
+        
+<aside id="additional-project-details" class="sidebar-widget">
+    <header>
+        <h3>Additional Project Details</h3>
+    </header>
+
+    <section class="content">
+        <section class="project-info">
+            <header>
+                <h3>Last Update</h3>
+            </header>
+            <section class="content">
+            <time class="dateUpdated" datetime="2012-04-22">23 hours ago</time>
+            </section>
+        </section>
+
+        <section class="project-info">
+            <header>
+                <h3>Platform(s) Available</h3>
+            </header>
+            
+            <span class="platform-icon windows"><meta itemprop="operatingSystems" content="Windows"/>Windows</span>
+            
+            <span class="platform-icon mac"><meta itemprop="operatingSystems" content="Mac"/>Mac</span>
+            
+            <span class="platform-icon linux"><meta itemprop="operatingSystems" content="Linux"/>Linux</span>
+            
+        </section>
+
+        <section class='project-info'>
+        <header><h3>Categories</h3></header>
+        <section class='content'><a href="/directory/internet/www/dynamic/" itemprop="softwareApplicationSubCategory">Dynamic Content</a>, <a href="/directory/printing/printing/" itemprop="softwareApplicationSubCategory">Printing</a></section>
+        </section>
+        <section class="project-info">
+            <header>
+                <h3>Registered</h3>
+            </header>
+            <section class="content">
+                2005-01-06
+            </section>
+        </section>
+        <section class="project-info">
+    <header>
+        <h3>License</h3>
+    </header>
+    <section class="content"><a href="/directory/license:osi-approved-open-source/gnu-library-or-lesser-general-public-license-lgpl/">GNU Library or Lesser General Public License (LGPL)</a></section>
+</section>
+
+
+        <section class="project-info">
+    <header>
+        <h3>Languages</h3>
+    </header>
+    <section class="content"><a href="/directory/natlanguage:english/" itemprop=inLanguage>English</a></section>
+</section>
+
+
+        <section class="project-info">
+    <header>
+        <h3>Intended Audience</h3>
+    </header>
+    <section class="content"><a href="/directory/audience:by-end-user-class/developers/">Developers</a></section>
+</section>
+
+
+        
+
+        <section class="project-info">
+    <header>
+        <h3>Programming Language</h3>
+    </header>
+    <section class="content"><a href="/directory/language:php/">PHP</a></section>
+</section>
+
+
+        <section class="project-info">
+            <a href="/projects/tcpdf/report_inappropriate">Report inappropriate content</a>
+        </section>
+    </section>
+</aside>
+
+        <section class="ads">
+            
+            <div id="p85_medrec" class="ad medrec">
+                
+<script type="text/javascript">
+    SF.loadAd('p85_medrec', 'http://ad.doubleclick.net/adj/ostg.sourceforge/cons_servers_p85_medrec;pg=/projects;psrch=0;logged_in=0;tpc=tcpdf;tpc=www;tpc=printing;tpc=dynamic;tpc=php;tpc=internet;aud=developers;tile=7;sz=300x250;u=e%3A52b3f55c-8d28-11e1-98e1-0019b9f0e8fc;ord=7253389321787778?', 'cons_servers_p85_medrec');
+</script>
+            </div>
+        </section>
+        
+<aside class="sidebar-widget">
+	<header>
+        <h3>Recommended Projects</h3>
+	</header>
+    <ul>
+    
+        <li class="item odd">
+            <img alt="Icon" src="//a.fsdn.com/con/img/project_default.png" />
+            <a href="/projects/html2fpdf/?source=recommended">HTML 2 PDF - a PHP script</a>
+        </li>
+    
+        <li class="item even">
+            <img alt="Icon" src="//a.fsdn.com/con/icons/ph/phphtml2pdf@sf.net/favicon.png" />
+            <a href="/projects/phphtml2pdf/?source=recommended">html2pdf</a>
+        </li>
+    
+        <li class="item odd last">
+            <img alt="Icon" src="//a.fsdn.com/con/icons/vm/vminvoice@sf.net/Packaging_vminvoice_def_128.jpg" />
+            <a href="/projects/vminvoice/?source=recommended">Vm Invoice Manager</a>
+        </li>
+    
+    </ul>
+</aside>
+
+    </section>
+</article>
+        </div>
+        
+        <hr id="footer_separator">
+          
+<footer id="site-footer">
+    <nav>
+        <a href="http://twitter.com/sfnet_ops">Status</a>
+        <a href="http://geek.net/terms-of-use">Terms</a>
+        <a href="http://geek.net/privacy-statement">Privacy</a>
+        <a href="http://geek.net/advertise/">Advertise</a>
+        <a href="/about">About</a>
+        <a href="http://html5center.sourceforge.net/how-to-build-asteroids-with-the-impact-html5-game-engine">HTML5 Center</a>
+        <a href="http://sourceforge.jp/">SourceForge.JP</a>
+    </nav>
+    <div id="copyright">
+        &copy; 2012 <a href="http://geek.net" title="Network which provides and promotes Open Source software downloads, development, discussion and news.">Geeknet, Inc.</a>
+    </div>
+</footer>
+            <script src="http://a.fsdn.com/con/js/min/sf.js-it.js?1334945801" type="text/javascript"></script>
+        
+        <!-- Begin comScore Tag -->
+        <script type="text/javascript">
+            document.write(unescape("%3Cscript src='" + (document.location.protocol === "https:" ? "https://sb" : "http://b") + ".scorecardresearch.com/beacon.js' %3E%3C/script%3E"));
+        </script>
+        <script type="text/javascript">
+            if (window.COMSCORE) {
+                COMSCORE.beacon({
+                    c1: 2,
+                    c2: 6035546,
+                    c3: "",
+                    c4: "",
+                    c5: "",
+                    c6: "",
+                    c15: ""
+                });
+            }
+        </script>
+        <noscript>
+            <img src="http://b.scorecardresearch.com/p?c1=2&amp;c2=6035546&amp;c3=&amp;c4=&amp;c5=&amp;c6=&amp;c15=&amp;cj=1" alt="comScore2" />
+        </noscript>
+        <!-- End comScore Tag -->
+
+<div id="icon-dialog" title="Change the project icon">
+    <form action="/projects/tcpdf/update" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="_visit_cookie" value="4ee74b222d82e33a190000f8"/>
+        <label for="icon">Upload a new icon</label>
+        <div class="field">
+            <input name="icon" id="icon" class="file" type="file"/>
+        </div>
+        <p class="help">Icons must be PNG, GIF, or JPEG and less than 1 MiB in size.  They will be displayed as 48x48 images.</p>
+    </form>
+</div>
+        <!-- KISSinsights page surveys -->
+        <script type="text/javascript">
+            var _kiq = _kiq || [];
+            _kiq.push(['options', { anchor: 'left' }]);
+        </script>
+        <script type="text/javascript" src="//s3.amazonaws.com/ki.js/16994/3eh.js" async></script>
+        <!-- End KISSinsights -->
+    </body>
+</html>
