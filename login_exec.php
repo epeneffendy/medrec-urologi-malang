@@ -61,7 +61,7 @@
 			}
 		}
 		*/
-		$_SESSION['fail']++;
+		$_SESSION['fail'] = isset($_SESSION['fail']) ? ($_SESSION['fail'] + 1) : 1;
 	
 
 	header("location: index.php");

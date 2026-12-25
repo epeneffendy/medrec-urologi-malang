@@ -4,7 +4,7 @@
 	{
 		var $db_host, $db_username, $db_password, $db_name, $conn;
 
-		function mysqlDB($host, $un, $pwd, $db)
+		function __construct($host, $un, $pwd, $db)
 		{
 			$this->db_host = $host;
 			$this->db_username = $un;

@@ -283,10 +283,10 @@
                         $a_itemanswer = array();
 
 
-                        $sql_item = "select a.id_ij,a.valstring, sub, text_after from rm_itemjawaban a where a.id_tj = '".$sql_apertanyaan['id_tj']."'";
+                        $sql_item = "select a.id_ij,a.valstring, sub, text_after from rm_itemjawaban a where a.id_tj = '".$form_apertanyaan['id_tj']."'";
                         $rs_item = $db->exec_sql($sql_item);
                         while($row_item = mysql_fetch_array($rs_item)){
-                            $a_itemanswer[$row_item['id_ij']][$sql_apertanyaan['kode_pertanyaan']] = $row_item['valstring']."__".$row_item['sub']."__".$row_item['text_after'];
+                            $a_itemanswer[$row_item['id_ij']][$form_apertanyaan['kode_pertanyaan']] = $row_item['valstring']."__".$row_item['sub']."__".$row_item['text_after'];
                         }
 						
 						foreach($a_itemanswer as $key_item => $val) 

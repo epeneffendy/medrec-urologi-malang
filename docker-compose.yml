@@ -1,0 +1,19 @@
+services:
+  medrec-urologi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medrec-urologi-malang
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+    environment:
+      # Variabel ini dipakai oleh lapisan konfigurasi DB aplikasi (lihat README/konfigurasi di bawah)
+      DB_HOST: 10.10.123.148
+      DB_PORT: "3001"
+      DB_USERNAME: root
+      DB_PASSWORD: rootpassword
+      DB_DATABASE: urologi_malang_db
+      TZ: Asia/Jakarta
+    volumes:
+      - ./uploads:/var/www/html/uploads

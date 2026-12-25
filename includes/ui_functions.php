@@ -2,7 +2,7 @@
 
 class ctrlUI {
 	// membuat textarea
-	function createTextArea($nameid,$value='',$class='',$rows='',$cols='',$edit=true,$add='') {
+	public static function createTextArea($nameid,$value='',$class='',$rows='',$cols='',$edit=true,$add='') {
 		if(!empty($edit)) {
 			$ta = '<textarea wrap="soft" name="'.$nameid.'" id="'.$nameid.'"';
 			if($class != '') $ta .= ' class="'.$class.'"';
@@ -22,7 +22,7 @@ class ctrlUI {
 	}
 	
 	// membuat textarea + span
-	function createTextAreaSpan($nameid,$value='',$class='',$rows='',$cols='',$edit=true,$add='') {
+	public static function createTextAreaSpan($nameid,$value='',$class='',$rows='',$cols='',$edit=true,$add='') {
 		$var = '<span name="sval[]">'.$value.'</span>';
 		$var .= '<span name="slabel[]" style="display:none">'.ctrlui::createTextArea($nameid,$value,$class,$rows,$cols,$edit,$add).'</span>';
 		
@@ -30,7 +30,7 @@ class ctrlUI {
 	}
 	
 	// membuat textbox
-	function createTextBox($nameid,$value,$class='',$maxlength='',$size='',$edit=true,$add='',$txt='') {
+	public static function createTextBox($nameid,$value,$class='',$maxlength='',$size='',$edit=true,$add='',$txt='') {
 		if(!empty($edit)) {
 			$tb = '<input type="text" name="'.$nameid.'" id="'.$nameid.'"';
 			if($value != '') $tb .= ' value="'.$value.'"';
@@ -49,7 +49,7 @@ class ctrlUI {
 	}
 	
 	// membuat textbox + span
-	function createTextBoxSpan($nameid,$value='',$class='',$maxlength='',$size='',$edit=true,$add='') {
+	public static function createTextBoxSpan($nameid,$value='',$class='',$maxlength='',$size='',$edit=true,$add='') {
 		$var = '<span name="sval[]">'.$value.'</span>';
 		$var .= '<span name="slabel[]" style="display:none">'.ctrlui::createTextBox($nameid,$value,$class,$maxlength,$size,$edit,$add).'</span>';
 		
@@ -59,7 +59,7 @@ class ctrlUI {
 	//untuk PPDS dan Supervisor
 	
 	// membuat textbox
-	function createTextBox1($nameid,$value='',$class='',$maxlength='',$size='',$edit=true,$add='',$txt='') {
+	public static function createTextBox1($nameid,$value='',$class='',$maxlength='',$size='',$edit=true,$add='',$txt='') {
 		if(!empty($edit)) {
 			$tb = '<input type="text" name="'.$nameid.'" id="'.$nameid.'"';
 			if($value != '') $tb .= ' value="'.$value.'"';
@@ -78,7 +78,7 @@ class ctrlUI {
 	}
 	
 	// membuat textbox + span
-	function createTextBoxSpan1($nameid,$value='',$class='',$maxlength='',$size='',$edit=true,$add='') {
+	public static function createTextBoxSpan1($nameid,$value='',$class='',$maxlength='',$size='',$edit=true,$add='') {
 		$var = '<span name="sval[]">'.$value.'</span>';
 		$var .= '<span name="slabel[]" style="display:none">'.ctrlui::createTextBox1($nameid,$value,$class,$maxlength,$size,$edit,$add).'</span>';
 		
@@ -87,7 +87,7 @@ class ctrlUI {
 	
 	
 	// membuat combo box
-	function createSelect($nameid,$arrval='',$value='',$class='',$edit=true,$add='',$emptyrow=false,$emptylabel='') {
+	public static function createSelect($nameid,$arrval='',$value='',$class='',$edit=true,$add='',$emptyrow=false,$emptylabel='') {
 		if(!empty($edit)) {
 			$slc = '<select name="'.$nameid.'" id="'.$nameid.'"';
 			if($class != '') $slc .= ' class="'.$class.'"';
@@ -117,7 +117,7 @@ class ctrlUI {
 		
 		return $slc;
 	}
-	function createSelectRm($nameid,$arrval='',$value='',$class='',$edit=true,$add='',$emptyrow=false,$emptylabel='') {
+	public static function createSelectRm($nameid,$arrval='',$value='',$class='',$edit=true,$add='',$emptyrow=false,$emptylabel='') {
 		if(!empty($edit)) {
 			$slc = '<select name="'.$nameid.'" id="'.$nameid.'"';
 			if($class != '') $slc .= ' class="'.$class.'"';
@@ -158,7 +158,7 @@ class ctrlUI {
 		return $slc;
 	}
 	// membuat combo box + span
-	function createSelectSpan($nameid,$arrval='',$value='',$class='',$edit=true,$add='',$emptyrow=false) {
+	public static function createSelectSpan($nameid,$arrval='',$value='',$class='',$edit=true,$add='',$emptyrow=false) {
 		if($value == '')
 			$label = '';
 		else
@@ -171,7 +171,7 @@ class ctrlUI {
 	}
 	
 	// membuat radio button
-	function createRadio($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
+	public static function createRadio($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
 		$radio = '';
 
 		if(!empty($edit)) {
@@ -200,7 +200,7 @@ class ctrlUI {
 
 
 	// membuat radio button Rekam Medis
-	function createRadioRm($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
+	public static function createRadioRm($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
 		$radio = '';
 
 		
@@ -247,7 +247,7 @@ class ctrlUI {
 
 
 	// membuat radio button
-	function createRadioOLD($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
+	public static function createRadioOLD($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
 		$radio = '';
 		
 		if(!empty($edit)) {
@@ -274,7 +274,7 @@ class ctrlUI {
 	}
 //Membuat Date Picker
 
-	function createDatePicker($nameid,$value='',$class='',$maxlength='',$size='',$edit=true,$add=''){
+	public static function createDatePicker($nameid,$value='',$class='',$maxlength='',$size='',$edit=true,$add=''){
 		$datepicker = '';
 		
 
@@ -294,7 +294,7 @@ class ctrlUI {
 
 	}
 		// membuat radio button inside DIV
-	function createRadioDiv($nameid,$arrval='',$value='',$width='',$edit=true,$br=false,$add='') {
+	public static function createRadioDiv($nameid,$arrval='',$value='',$width='',$edit=true,$br=false,$add='') {
 		$radio = '';
 		$radio = "<div class='form-input' id='".$nameid."-div'";
 			if($width != '') $radio .= "style='width:".$width."px;'";
@@ -323,7 +323,7 @@ class ctrlUI {
 	}
 	
 	// membuat radio button + span
-	function createRadioSpan($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
+	public static function createRadioSpan($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
 		$var = '<span name="sval[]">'.$arrval[$value].'</span>';
 		$var .= '<span name="slabel[]" style="display:none">'.ctrlui::createRadio($nameid,$arrval,$value,$edit,$br,$add).'</span>';
 		
@@ -331,7 +331,7 @@ class ctrlUI {
 	}
 	
 	// membuat check box
-	function createCheckBox($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
+	public static function createCheckBox($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
 		$check = '';
 		
 		if(!empty($edit)) {
@@ -358,7 +358,7 @@ class ctrlUI {
 		return $check;
 	}
 
-function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
+	public static function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
 
 		$check = '';
 		$value = array();
@@ -389,7 +389,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 
 		return $check;
 	}
-	function createCheckBoxDivRm($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
+	public static function createCheckBoxDivRm($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
 		$check = '';
 		$br = true;
 		if(!is_array($value)){
@@ -444,7 +444,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 
 		return $check;
 	}
-	function createCheckBoxTable($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
+	public static function createCheckBoxTable($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
 		$check = '';
 		
 		if(!empty($edit)) {
@@ -487,7 +487,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 	
 	
 	// membuat check box
-	function createCheckBoxRm($nameid,$arrval='',$arrcheck='',$edit=true,$br=false,$add='') {
+	public static function createCheckBoxRm($nameid,$arrval='',$arrcheck='',$edit=true,$br=false,$add='') {
 		$check = '';
 		
 		if($arrcheck == ''){
@@ -519,7 +519,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 	}
 
 	// membuat check box + span
-	function createCheckBoxSpan($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
+	public static function createCheckBoxSpan($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
 		$var = '<span name="sval[]">'.$arrval[$value].'</span>';
 		$var .= '<span name="slabel[]" style="display:none">'.ctrlui::createCheckBox($nameid,$arrval,$value,$edit,$br,$add).'</span>';
 		
@@ -527,7 +527,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 	}
 	
 	// membuat check box multi value true false
-	function createCheckBoxMulti($arrval='',$arrcheck='',$edit=true,$br=false,$add='') {
+	public static function createCheckBoxMulti($arrval='',$arrcheck='',$edit=true,$br=false,$add='') {
 		$check = '';
 		
 		if(!empty($edit)) {
@@ -555,7 +555,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 	
 	
 	// membuat foto
-	function createFoto($src,$dest,$xw=0,$xh=0) {
+	public static function createFoto($src,$dest,$xw=0,$xh=0) {
 		if(($rsize = getimagesize($src)) === false)
 			return -1; // bukan image
 		$rw = $rsize[0]; $rh = $rsize[1];
@@ -593,7 +593,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 	}
 	
 	// untuk paging
-	function setPage($post,$in,&$sql,&$head,&$out) {
+	public static function setPage($post,$in,&$sql,&$head,&$out) {
 		if(empty($post['page']) and empty($post['sort']) and empty($post['filter'])) {
 			$page = $_SESSION[Config::sessName][$in['pid'].'.page'];
 			$sort = $_SESSION[Config::sessName][$in['pid'].'.sort'];
@@ -689,7 +689,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 	}
 	
 	// sama, untuk paging
-	function setPageHeader(&$header) {
+	public static function setPageHeader(&$header) {
 		foreach($header as $k_kode => $v_info) {
 			$header[$k_kode]['label'] = $v_info[0];
 			$header[$k_kode]['tipe'] = $v_info[1];
@@ -706,7 +706,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 	}
 	
 	// membuat combo filter di paging
-	function setPageCombo($arrdata,$width,$ncol=2) {
+	public static function setPageCombo($arrdata,$width,$ncol=2) {
 		if(empty($arrdata))
 			return false;
 		
@@ -754,7 +754,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 	}
 	
 	// membuat mandatory dan focus untuk javascript in place
-	function jsMandFocus($a_col) {
+	public static function jsMandFocus($a_col) {
 		$a_result = array();
 		
 		foreach($a_col as $t_col) {
@@ -775,7 +775,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 	}
 	
 	// format pesan error
-	function errorMsg($msg,$error=true,$size='') {
+	public static function errorMsg($msg,$error=true,$size='') {
 		if(empty($size))
 			$size = 2;
 		
@@ -786,7 +786,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 	}
 	
 	// reload menu
-	function getMenu($conng) {
+	public static function getMenu($conng) {
 		unset($_SESSION[Config::sessName]['MENU']);
 	
 		$query = "select * from ft_menu('".Config::modulName."','".$_SESSION[Config::sessName]['ROLE']."')";
@@ -817,7 +817,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 		$_SESSION[Config::sessName]['MENU'] = $a_menufix;
 	}
 	
-	function arrayTanggal() {
+	public static function arrayTanggal() {
 		$start = 1;
 		$end = 31;
 		
@@ -828,7 +828,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 		return $a_tanggal;
 	}
 	
-	function arrayTahun() {
+	public static function arrayTahun() {
 		$start = date('Y')+1;
 		$end = $start-10;
 		
@@ -839,7 +839,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 		return $a_tahun;
 	}
 	
-	function comboFormat() {
+	public static function comboFormat() {
 		$a_format = array('html' => 'Plain HTML', 'doc' => 'Microsoft Word Document', 'xls' => 'Microsoft Excel Spreadsheet');
 		
 		return ctrlui::createSelect('format',$a_format,'','ControlStyle');
@@ -847,7 +847,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 	
 	
 	// membuat hidden field
-	function createHiddenField($nameid,$value){
+	public static function createHiddenField($nameid,$value){
 		$valuevar = '<input type="hidden" name="'.$nameid.'" id="'.$nameid.'" value="'.$value.'">';
 		$var = '<span name="sval[]"></span>';
 		$var .= '<span name="slabel[]" style="display:none">'.$valuevar.'</span>';
@@ -855,7 +855,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 		return $var;
 	}
 	
-	function createHiddenFieldValueNull($nameid,$value){
+	public static function createHiddenFieldValueNull($nameid,$value){
 		$valuevar = '<input type="hidden" name="'.$nameid.'" id="'.$nameid.'" value='.$value.'>';
 		$var = '<span name="sval[]"></span>';
 		$var .= '<span name="slabel[]" style="display:none">'.$valuevar.'</span>';
@@ -863,7 +863,7 @@ function createCheckBoxDiv($nameid,$arrval='',$value='',$edit=true,$br=false,$ad
 		return $var;
 	}
 // untuk template data
-	function elemInput($fld_id,$kodeanschoice,$kodeat,$orientation,$add) {
+	public static function elemInput($fld_id,$kodeanschoice,$kodeat,$orientation,$add) {
 		global $conn;
 		$conn->debug=false;
 		
@@ -896,7 +896,7 @@ join emr_answeritem ai on at.kodeat = ai.kodeat where at.kodeat = '$kodeat' orde
 		}
 	}
 	// untuk template data
-	function elemInput2($col,$input,$tipe='',$val='',$edit=true) {
+	public static function elemInput2($col,$input,$tipe='',$val='',$edit=true) {
 		$name = cStr::cEmChg($input['name'],$col);
 		
 		if($tipe == 'A') // array
@@ -972,7 +972,7 @@ join emr_answeritem ai on at.kodeat = ai.kodeat where at.kodeat = '$kodeat' orde
 	}
 	
 	// membuat checkbox
-	function createCheckBox2($nameid,$arrval='',$value='',$value2='',$edit=true,$br=false,$add='',$brLast=false,$nameidtext,$valuetext='',$lastText=false) {
+	public static function createCheckBox2($nameid,$arrval='',$value='',$value2='',$edit=true,$br=false,$add='',$brLast=false,$nameidtext,$valuetext='',$lastText=false) {
 		
 		$check = '';
 		$i=0;
@@ -1034,7 +1034,7 @@ join emr_answeritem ai on at.kodeat = ai.kodeat where at.kodeat = '$kodeat' orde
 		return $check;
 	}
 	
-	function createCheckBoxEmr($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
+	public static function createCheckBoxEmr($nameid,$arrval='',$value='',$edit=true,$br=false,$add='') {
 		$check = '';
 		
 		if(!empty($edit)) {

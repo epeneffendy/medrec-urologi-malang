@@ -1,8 +1,11 @@
 <?php
-	define('db_host', 'localhost');
-	define('db_un', 'urologi-malang');
-	define('db_pwd', 'sandi_0012');
-	define('db_name', 'urologi_malang');
+	// Konfigurasi database — diambil dari environment (Docker) dengan fallback nilai lama.
+	$_db_host_env = getenv('DB_HOST') ?: '10.10.123.148';
+	$_db_port_env = getenv('DB_PORT') ?: '3001';
+	define('db_host', $_db_host_env . ':' . $_db_port_env);
+	define('db_un', getenv('DB_USERNAME') ?: 'root');
+	define('db_pwd', getenv('DB_PASSWORD') ?: 'rootpassword');
+	define('db_name', getenv('DB_DATABASE') ?: 'urologi_malang_db');
 
 	define('data_show', '15'); // data show per page
 	define('data_show_pop', '10'); // data show per page
